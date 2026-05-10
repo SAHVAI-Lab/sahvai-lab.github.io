@@ -1,39 +1,165 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SAHVAI Lab</title>
-  <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:960px;margin:40px auto;padding:0 16px;line-height:1.6}
-    header{display:flex;justify-content:space-between;align-items:center;gap:16px}
-    nav a{margin-right:12px;text-decoration:none}
-    .cta{display:inline-block;padding:10px 14px;border:1px solid #333;border-radius:10px}
-    footer{margin-top:48px;font-size:.9rem;opacity:.75}
-    code{background:#f6f8fa;padding:.1rem .3rem;border-radius:6px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Pixels to Prognosis — Mayo SAHVAI Lab</title>
+<meta name="description" content="AI that quantifies brain bleeds in 6.7 seconds with 99.8% accuracy. Mayo Clinic SAHVAI Laboratory — W. David Freeman, MD.">
+<meta property="og:title" content="From Pixels to Prognosis — Mayo SAHVAI Lab">
+<meta property="og:description" content="AI that quantifies brain bleeds in 6.7 seconds. 99.8% accuracy. Replacing a 1980 grading scale with a precision biomarker for SAH.">
+<meta property="og:type" content="website">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0e1a;
+    --bg-card: #121829;
+    --bg-card-2: #1a2238;
+    --accent: #00a3e0;
+    --accent-glow: rgba(0, 163, 224, 0.4);
+    --accent-2: #ff4757;
+    --text: #e8edf5;
+    --text-dim: #9aa5b8;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  .hero {
+    position: relative;
+    padding: 80px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(0, 163, 224, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom, rgba(123, 47, 247, 0.08) 0%, transparent 70%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(1px 1px at 60% 70%, white, transparent),
+      radial-gradient(1.5px 1.5px at 80% 20%, white, transparent),
+      radial-gradient(1px 1px at 35% 80%, white, transparent),
+      radial-gradient(1px 1px at 90% 50%, white, transparent);
+    background-size: 600px 600px;
+    opacity: 0.4;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(0, 163, 224, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(0, 163, 224, 0.3);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    background: linear-gradient(180deg, #ffffff 0%, #b8c5db 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--text-dim);
+    max-width: 580px;
+    margin: 0 auto 32px;
+  }
+  .author { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; color: var(--text-dim); margin-top: 20px; }
+  .author strong { color: var(--text); }
+  .author-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent-glow); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 40px 0; }
+  .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 12px; text-align: center; }
+  .stat-num { font-size: clamp(22px, 4vw, 32px); font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+  section { padding: 60px 0; }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 24px; text-align: center; }
+  .thread { display: flex; flex-direction: column; gap: 16px; }
+  .tweet { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px; position: relative; transition: border-color 0.2s, transform 0.2s; }
+  .tweet:hover { border-color: rgba(0, 163, 224, 0.3); transform: translateY(-2px); }
+  .tweet-num { position: absolute; top: -10px; left: 22px; background: var(--accent); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; box-shadow: 0 4px 16px var(--accent-glow); }
+  .tweet p { margin-bottom: 10px; font-size: 16px; }
+  .tweet p:last-child { margin-bottom: 0; }
+  .tweet strong { color: var(--accent); font-weight: 700; }
+  .tweet ul { list-style: none; margin: 12px 0; }
+  .tweet ul li { padding: 4px 0 4px 22px; position: relative; font-size: 15px; color: var(--text); }
+  .tweet ul li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .highlight { background: linear-gradient(135deg, rgba(0, 163, 224, 0.12), rgba(123, 47, 247, 0.08)); border: 1px solid rgba(0, 163, 224, 0.25); border-radius: 16px; padding: 32px; margin: 32px 0; text-align: center; }
+  .highlight-num { font-size: clamp(40px, 8vw, 64px); font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+  .highlight-label { font-size: 14px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  .cta { text-align: center; padding: 60px 24px; background: linear-gradient(180deg, transparent, rgba(0, 163, 224, 0.06)); border-top: 1px solid var(--border); }
+  .cta h2 { font-size: clamp(24px, 4vw, 32px); font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .cta p { color: var(--text-dim); margin-bottom: 28px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; background: var(--accent); color: white; text-decoration: none; border-radius: 999px; font-weight: 600; font-size: 15px; transition: all 0.2s; box-shadow: 0 4px 20px var(--accent-glow); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--accent-glow); }
+  .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); box-shadow: none; }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(0, 163, 224, 0.08); }
+  footer { text-align: center; padding: 32px 24px 48px; color: var(--text-dim); font-size: 13px; border-top: 1px solid var(--border); }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 520px) { .hero { padding: 60px 20px 40px; } .stats { grid-template-columns: 1fr; } .tweet { padding: 22px 20px; } }
+</style>
 </head>
 <body>
-  <header>
-    <h1>SAHVAI Lab</h1>
-    <nav>
-      <a href="https://github.com/SAHVAI-Lab">GitHub Org</a>
-      <a href="https://github.com/SAHVAI-Lab?tab=repositories">Repositories</a>
-      <a href="https://github.com/SAHVAI-Lab/SAHVAI/releases">Releases</a>
-    </nav>
-  </header>
-
-  <p><strong>Subarachnoid Hemorrhage Volumetric AI (SAHVAI)</strong> — open models, data specs, and docs.</p>
-
-  <h2>Start here</h2>
-  <ul>
-    <li>📄 <a href="README.html">Project README</a> (optional mirror)</li>
-    <li>🧠 <a href="https://github.com/SAHVAI-Lab/SAHVAI">SAHVAI core repo</a></li>
-    <li>📦 <a href="https://github.com/SAHVAI-Lab/SAHVAI/releases">Latest model releases</a></li>
-  </ul>
-
-  <p><a class="cta" href="https://github.com/SAHVAI-Lab">Browse all projects →</a></p>
-
-  <footer>© SAHVAI Lab — GitHub Pages</footer>
+<header class="hero">
+  <div class="hero-content container">
+    <span class="badge">Mayo Clinic SAHVAI Lab</span>
+    <h1>From Pixels<br>to Prognosis</h1>
+    <p>How AI is rewriting 100 years of subarachnoid hemorrhage care — quantifying brain bleeds in 6.7 seconds with 99.8% accuracy.</p>
+    <div class="author">
+      <span class="author-dot"></span>
+      <span><strong>W. David Freeman, MD</strong> · Professor of Neurology &amp; Neurosurgery</span>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <div class="stats">
+    <div class="stat"><div class="stat-num">6.7s</div><div class="stat-label">AI segmentation time</div></div>
+    <div class="stat"><div class="stat-num">99.8%</div><div class="stat-label">accuracy vs manual</div></div>
+    <div class="stat"><div class="stat-num">10 mL</div><div class="stat-label">outcome threshold</div></div>
+  </div>
+  <section>
+    <div class="section-title">The Story · 5-Part Thread</div>
+    <div class="thread">
+      <article class="tweet"><div class="tweet-num">1</div><p>Subarachnoid hemorrhage (SAH) is only <strong>6–8% of strokes</strong> — but accounts for <strong>25% of cerebrovascular deaths</strong>.</p><p>Just <strong>one</strong> FDA-approved drug since 1983. The grading scale we still use is from 1980. We can do better.</p></article>
+      <article class="tweet"><div class="tweet-num">2</div><p>The Modified Fisher scale has inter-rater reliability around <strong>0.3</strong> — basically a coin flip.</p><p>And once a patient is "Fisher 4," everyone looks the same on paper — even though outcomes vary <strong>10x</strong>.</p></article>
+      <article class="tweet"><div class="tweet-num">3</div><p>Enter <strong>SAHVAI</strong> — our SAH Volumetric AI:</p><ul><li>Quantifies bleed in <strong>6.7 sec</strong> (vs 60–93 min manual)</li><li><strong>99.8%</strong> accuracy</li><li>3D maps predict <strong>where</strong> delayed cerebral ischemia will strike</li><li>4D tracks blood clearance day-by-day</li></ul></article>
+      <article class="tweet"><div class="tweet-num">4</div><p>The magic number is <strong>10 mL</strong>.</p><p>SAHV &gt;10 mL → <strong>47.8%</strong> poor outcome (mRS 4–6) vs 6.1%.</p><p>Our <strong>eSAH Score</strong> (Age + GCS + SAHV) beats WFNS for mortality — AUC 0.80 vs 0.75. Each point = <strong>2.14x risk</strong>.</p></article>
+      <article class="tweet"><div class="tweet-num">5</div><p>Why this matters globally:</p><p>Brazilian SAH mortality <strong>23.4%</strong> vs <strong>13.4%</strong> in the US. Time-to-treatment 77.7h vs 4.3h.</p><p>The <strong>Inverse Care Law</strong> is real — and AI is the fastest way to close the gap.</p></article>
+    </div>
+    <div class="highlight"><div class="highlight-num">$5.6B</div><div class="highlight-label">Annual U.S. lifetime cost of SAH</div></div>
+  </section>
+</main>
+<section class="cta">
+  <h2>Join the SAHVERA Consortium</h2>
+  <p>A global network of SAH centers, modeled on the Cooperative Aneurysm Studies — measuring volume, closing outcome gaps, building the next generation of neuroprotective trials.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://linktr.ee/freemanwd">All Links →</a>
+    <a class="btn btn-secondary" href="mailto:freeman.william1@mayo.edu">Contact the Lab</a>
+  </div>
+</section>
+<footer>
+  <p>Mayo Clinic SAHVAI Laboratory · From "From Pixels to Prognosis," NCC Orlando 2026</p>
+  <p style="margin-top: 8px;">© 2026 Mayo Foundation for Medical Education and Research</p>
+</footer>
 </body>
 </html>
