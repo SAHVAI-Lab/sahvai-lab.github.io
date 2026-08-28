@@ -117,7 +117,48 @@
   footer a { color: var(--accent); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
   @media (max-width: 520px) { .hero { padding: 60px 20px 40px; } .stats { grid-template-columns: 1fr; } .tweet { padding: 22px 20px; } }
-</style>
+
+    /* Navigation Bar */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(99, 179, 237, 0.2);
+      padding: 0;
+    }
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+    }
+    .nav-link {
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 14px 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link:hover {
+      color: #e2e8f0;
+      background: rgba(99, 179, 237, 0.1);
+    }
+    .nav-link.active {
+      color: #63b3ed;
+      border-bottom-color: #63b3ed;
+    }
+    .nav-icon {
+      font-size: 1.1rem;
+    }
+
+  </style>
 </head>
 <body>
 <header class="hero">
@@ -138,7 +179,13 @@
     <div class="stat"><div class="stat-num">10 mL</div><div class="stat-label">outcome threshold</div></div>
   </div>
   <section>
-    <div class="section-title">The Story · 5-Part Thread</div>
+    <div class  <nav class="nav-bar">
+    <div class="nav-container">
+      <a href="https://sahvai-lab.github.io" class="nav-link active"><span class="nav-icon">🏠</span> Home</a>
+      <a href="https://sahvai-lab.github.io/SAHVAI-Calculator/" class="nav-link"><span class="nav-icon">🧮</span> SAHVAI WebApp Tools</a>
+    </div>
+  </nav>
+  ="section-title">The Story · 5-Part Thread</div>
     <div class="thread">
       <article class="tweet"><div class="tweet-num">1</div><p>Subarachnoid hemorrhage (SAH) is only <strong>6–8% of strokes</strong> — but accounts for <strong>25% of cerebrovascular deaths</strong>.</p><p>Just <strong>one</strong> FDA-approved drug since 1983. The grading scale we still use is from 1980. We can do better.</p></article>
       <article class="tweet"><div class="tweet-num">2</div><p>The Modified Fisher scale has inter-rater reliability around <strong>0.3</strong> — basically a coin flip.</p><p>And once a patient is "Fisher 4," everyone looks the same on paper — even though outcomes vary <strong>10x</strong>.</p></article>
