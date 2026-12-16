@@ -72,7 +72,7 @@ Rohan Sharma, Sanjanna Reddy, Benoit Dherin, PhD, Rabih Tawk MD, Bradley Erickso
 ## Consortium
 
 **SAHVERA International**  
-SAHV European and international Research Alliance
+SAH Volumetric Endpoints for Risk Assessment, and the SAHV European & international Research Alliance
 
 ---
 
